@@ -1,0 +1,73 @@
+type User @entity(immutable: false) {
+  id: ID!
+}
+
+type Token @entity(immutable: false) {
+  id: ID!
+  contract: Bytes!
+  tokenId: BigInt!
+  owner: User!
+  isListed: Boolean!
+}
+
+enum ListingStatus {
+  ACTIVE
+  CANCELLED
+  SOLD
+}
+
+type Listing @entity(immutable: false) {
+  id: ID!
+  token: Token!
+  seller: User!
+  price: BigInt!
+  status: ListingStatus!
+  createdAt: BigInt!
+  updatedAt: BigInt!
+}
+
+type Sale @entity(immutable: true) {
+  id: ID!
+  token: Token!
+  buyer: User!
+  seller: User!
+  price: BigInt!
+  timestamp: BigInt!
+}
+
+enum AuctionStatus {
+  ACTIVE
+  CANCELED
+  FINALIZED
+}
+
+type Auction @entity(immutable: false) {
+  id: ID!
+  auctionId: BigInt!
+  token: Token!
+  seller: User!
+  bidder: User
+  reservePrice: BigInt!
+  currentBid: BigInt
+  duration: BigInt!
+  extensionDuration: BigInt!
+  status: AuctionStatus!
+  createdAt: BigInt!
+  updatedAt: BigInt!
+  finalizedAt: BigInt
+}
+
+type Bid @entity(immutable: true) {
+  id: ID!
+  auction: Auction!
+  bidder: User!
+  amount: BigInt!
+  endTime: BigInt!
+  timestamp: BigInt!
+}
+
+type ProtocolStats @entity(immutable: false) {
+  id: ID!
+  totalVolume: BigInt!
+  saleCount: BigInt!
+}

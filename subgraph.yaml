@@ -1,0 +1,42 @@
+specVersion: 1.0.0
+indexerHints:
+  prune: auto
+schema:
+  file: ./schema.graphql
+
+dataSources:
+  - kind: ethereum
+    name: FoundationMarket
+    network: mainnet
+    source:
+      address: "0xcda72070e455bb31c7690a170224ce43623d0b6f"
+      abi: FoundationMarket
+      startBlock: 0
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities:
+        - User
+        - Token
+        - Listing
+        - Sale
+      abis:
+        - name: FoundationMarket
+          file: ./abis/FoundationMarket.json
+      eventHandlers:
+        - event: BuyPriceSet(indexed address,indexed uint256,indexed address,uint256)
+          handler: handleBuyPriceSet
+        - event: BuyPriceCanceled(indexed address,indexed uint256)
+          handler: handleBuyPriceCanceled
+        - event: BuyPriceAccepted(indexed address,indexed uint256,indexed address,address,uint256,uint256,uint256)
+          handler: handleBuyPriceAccepted
+        - event: ReserveAuctionCreated(indexed address,indexed address,indexed uint256,uint256,uint256,uint256,uint256)
+          handler: handleReserveAuctionCreated
+        - event: ReserveAuctionBidPlaced(indexed uint256,indexed address,uint256,uint256)
+          handler: handleReserveAuctionBidPlaced
+        - event: ReserveAuctionFinalized(indexed uint256,indexed address,indexed address,uint256,uint256,uint256)
+          handler: handleReserveAuctionFinalized
+        - event: ReserveAuctionCanceled(indexed uint256)
+          handler: handleReserveAuctionCanceled
+      file: ./src/mapping-market.ts
